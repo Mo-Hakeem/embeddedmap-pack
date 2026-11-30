@@ -1,15 +1,23 @@
 # EmbeddedMap Pack — Firmware & Bus Suite
 
-One-click Extension Pack bundling the complete `*Map` embedded firmware & automotive bus suite:
+One-click Extension Pack bundling the complete **`*Map`** suite for embedded firmware, linker analysis, and automotive bus engineering.
 
-- **HexMap** (`hexmap-viewer`) — Intel HEX, Motorola S-Record, TI-TXT, Binary viewer + compare
-- **LinkMap** (`linkmap-ld`) — GNU LD, Keil `.sct`, IAR `.icf` syntax, editor & analyzer
-- **MemMap** (`ldmap-syntax`) — GNU LD, TI ARM Clang, IAR, Keil, MSVC `.map` analyzer + diff
-- **ElfMap** (`elfmap-viewer`) — ELF32/ELF64 & `.a` archive inspector + diff
-- **LinMap** (`ldf-syntax-analyzer`) — LIN `.ldf` syntax, analyzer, editor & C header export
-- **CanMap** (`canmap-dbc`) — CAN `.dbc` syntax, bit-layout visualizer & C header export
-- **StackMap** (`stackmap-su`) — GCC `-fstack-usage` (`.su`) analyzer
-- **SvdMap** (`svdmap-svd`) — CMSIS-SVD (`.svd`) peripheral & register viewer
+---
+
+## Included Extensions
+
+| Extension | File Types | What It Does |
+|---|---|---|
+| **HexMap** (`MohamedHakeem.hexmap-viewer`) | `.hex`, `.ihex`, `.h68`, `.mot`, `.srec`, `.s19`, `.s28`, `.s37`, `.titxt`, `.bin` | Address-accurate hex viewer, gap detection, data inspector, and baseline binary diff |
+| **LinkMap** (`MohamedHakeem.linkmap-ld`) | `.ld`, `.lds`, `.ldscript`, `.sct`, `.icf` | Linker script syntax, outline, size hover, overlap check, and read-only/editable analyzer |
+| **MemMap** (`MohamedHakeem.ldmap-syntax`) | `.map` | Linker map analyzer (GNU LD, TI ARM Clang, IAR, Keil, MSVC), Top 10 consumers, and baseline diff |
+| **ElfMap** (`MohamedHakeem.elfmap-viewer`) | `.elf`, `.axf`, `.out`, `.o`, `.so`, `.a` | Zero-dependency ELF32/ELF64 & `.a` archive inspector, ARM attributes, Flash/RAM totals, and diff |
+| **LinMap** (`MohamedHakeem.ldf-syntax-analyzer`) | `.ldf` | LIN Description File syntax, read-only/editable analyzer, 8-byte bit-layout, and C header export |
+| **CanMap** (`MohamedHakeem.canmap-dbc`) | `.dbc` | CAN DBC syntax, message bit-layout visualizer, value tables, and C header/CSV export |
+| **StackMap** (`MohamedHakeem.stackmap-su`) | `.su` | GCC `-fstack-usage` analyzer with folder-wide scan and dynamic frame detection |
+| **SvdMap** (`MohamedHakeem.svdmap-svd`) | `.svd` | CMSIS-SVD peripheral, register address, reset value, and bitfield browser |
+
+---
 
 ## License
 
