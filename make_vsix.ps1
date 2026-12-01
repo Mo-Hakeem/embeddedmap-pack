@@ -19,7 +19,7 @@ $contentTypes = @'
 </Types>
 '@
 [System.IO.File]::WriteAllText((Join-Path $stage '[Content_Types].xml'), $contentTypes, (New-Object System.Text.UTF8Encoding $false))
-$vsix = Join-Path $root 'embeddedmap-pack-0.1.0.vsix'
+$vsix = Join-Path $root 'embeddedmap-pack-0.2.0.vsix'
 Remove-Item -Force $vsix -ErrorAction SilentlyContinue
 $zip = [System.IO.Compression.ZipFile]::Open($vsix, [System.IO.Compression.ZipArchiveMode]::Create)
 try {

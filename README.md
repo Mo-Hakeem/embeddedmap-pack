@@ -9,10 +9,10 @@ One-click Extension Pack bundling the complete **`*Map`** suite for embedded fir
 | Extension | File Types | What It Does |
 |---|---|---|
 | **HexMap** (`MohamedHakeem.hexmap-viewer`) | `.hex`, `.ihex`, `.h68`, `.mot`, `.srec`, `.s19`, `.s28`, `.s37`, `.titxt`, `.bin` | Address-accurate hex viewer, gap detection, data inspector, and baseline binary diff |
-| **LinkMap** (`MohamedHakeem.linkmap-ld`) | `.ld`, `.lds`, `.ldscript`, `.sct`, `.icf` | Linker script syntax, outline, size hover, overlap check, and read-only/editable analyzer |
+| **LinkMap** (`MohamedHakeem.linkmap-ld`) | `.ld`, `.lds`, `.ldscript`, `.sct`, `.icf` | Linker script syntax, outline, size hover, overlap check, and read-only analyzer |
 | **MemMap** (`MohamedHakeem.ldmap-syntax`) | `.map` | Linker map analyzer (GNU LD, TI ARM Clang, IAR, Keil, MSVC), Top 10 consumers, and baseline diff |
 | **ElfMap** (`MohamedHakeem.elfmap-viewer`) | `.elf`, `.axf`, `.out`, `.o`, `.so`, `.a` | Zero-dependency ELF32/ELF64 & `.a` archive inspector, ARM attributes, Flash/RAM totals, and diff |
-| **LinMap** (`MohamedHakeem.ldf-syntax-analyzer`) | `.ldf` | LIN Description File syntax, read-only/editable analyzer, 8-byte bit-layout, and C header export |
+| **LinMap** (`MohamedHakeem.ldf-syntax-analyzer`) | `.ldf` | LIN Description File syntax, read-only analyzer, 8-byte bit-layout, and C header export |
 | **CanMap** (`MohamedHakeem.canmap-dbc`) | `.dbc` | CAN DBC syntax, message bit-layout visualizer, value tables, and C header/CSV export |
 | **StackMap** (`MohamedHakeem.stackmap-su`) | `.su` | GCC `-fstack-usage` analyzer with folder-wide scan and dynamic frame detection |
 | **SvdMap** (`MohamedHakeem.svdmap-svd`) | `.svd` | CMSIS-SVD peripheral, register address, reset value, and bitfield browser |
