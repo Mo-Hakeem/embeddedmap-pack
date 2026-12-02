@@ -8,7 +8,7 @@ Remove-Item -Recurse -Force $stage -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force "$stage\extension" | Out-Null
 Copy-Item "$root\extension.vsixmanifest" "$stage\"
 Copy-Item "$root\package.json","$root\README.md","$root\LICENSE","$root\icon.png" "$stage\extension\"
-foreach ($d in 'media','dashboard') {
+foreach ($d in 'media','dashboard','out','vendor') {
   if (Test-Path "$root\$d") { Copy-Item "$root\$d" "$stage\extension\$d" -Recurse }
 }
 $contentTypes = @'

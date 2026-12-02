@@ -6,15 +6,46 @@
   "publisher": "MohamedHakeem",
   "license": "MIT",
   "icon": "icon.png",
-  "repository": { "type": "git", "url": "https://github.com/Mo-Hakeem/embeddedmap-pack.git" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Mo-Hakeem/embeddedmap-pack.git"
+  },
   "homepage": "https://github.com/Mo-Hakeem/embeddedmap-pack#readme",
   "bugs": "https://github.com/Mo-Hakeem/embeddedmap-pack/issues",
   "qna": "https://github.com/Mo-Hakeem/embeddedmap-pack/discussions",
-  "galleryBanner": { "color": "#1f1f1f" },
-  "scripts": { "package": "powershell -ExecutionPolicy Bypass -File make_vsix.ps1" },
-  "keywords": ["embedded", "firmware", "hex", "elf", "linker", "map", "ldf", "dbc", "svd", "stack", "can", "lin", "automotive", "cortex-m", "cmsis"],
-  "engines": { "vscode": "^1.85.0" },
-  "categories": ["Extension Packs"],
+  "galleryBanner": {
+    "color": "#1f1f1f"
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && node --test test/",
+    "package": "powershell -ExecutionPolicy Bypass -File make_vsix.ps1"
+  },
+  "keywords": [
+    "embedded",
+    "firmware",
+    "hex",
+    "elf",
+    "linker",
+    "map",
+    "ldf",
+    "dbc",
+    "svd",
+    "stack",
+    "can",
+    "lin",
+    "automotive",
+    "cortex-m",
+    "cmsis"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Extension Packs"
+  ],
   "extensionPack": [
     "MohamedHakeem.hexmap-viewer",
     "MohamedHakeem.linkmap-ld",
@@ -36,28 +67,85 @@
             "id": "install",
             "title": "Install the pack",
             "description": "Installing EmbeddedMap Pack pulls in all eight viewers: HexMap, LinkMap, MemMap, ElfMap, LinMap, CanMap, StackMap, and SvdMap.",
-            "media": { "image": "media/walkthrough.svg", "altText": "EmbeddedMap Pack installs eight firmware viewers" }
+            "media": {
+              "image": "media/walkthrough.svg",
+              "altText": "EmbeddedMap Pack installs eight firmware viewers"
+            }
           },
           {
             "id": "hex",
             "title": "Open firmware images",
             "description": "Open .hex, .srec, .mot, .titxt, or .bin files to get HexMap's byte-level view with compare, find, and export.",
-            "media": { "image": "media/walkthrough.svg", "altText": "HexMap firmware image viewer" }
+            "media": {
+              "image": "media/walkthrough.svg",
+              "altText": "HexMap firmware image viewer"
+            }
           },
           {
             "id": "elf-map",
             "title": "Analyze ELF and linker maps",
             "description": "Open .elf/.axf/.o/.a files for ElfMap and .map/.ld/.sct/.icf files for MemMap and LinkMap to inspect sections, symbols, and memory regions.",
-            "media": { "image": "media/walkthrough.svg", "altText": "ElfMap and MemMap memory analysis" }
+            "media": {
+              "image": "media/walkthrough.svg",
+              "altText": "ElfMap and MemMap memory analysis"
+            }
           },
           {
             "id": "bus-svd-stack",
             "title": "Decode buses, peripherals, and stack",
             "description": "Open .dbc/.ldf for CanMap/LinMap, .svd for SvdMap, and .su/.map for StackMap to decode automotive frames, CMSIS peripherals, and stack usage.",
-            "media": { "image": "media/walkthrough.svg", "altText": "CanMap, LinMap, SvdMap, and StackMap" }
+            "media": {
+              "image": "media/walkthrough.svg",
+              "altText": "CanMap, LinMap, SvdMap, and StackMap"
+            }
           }
         ]
       }
-    ]
+    ],
+    "commands": [
+      {
+        "command": "embeddedmap.scanWorkspace",
+        "title": "Scan Workspace Artifacts",
+        "category": "EmbeddedMap"
+      },
+      {
+        "command": "embeddedmap.memoryReport",
+        "title": "Unified Memory Report",
+        "category": "EmbeddedMap"
+      },
+      {
+        "command": "embeddedmap.ciDiagnostics",
+        "title": "Run CI Diagnostics",
+        "category": "EmbeddedMap"
+      },
+      {
+        "command": "embeddedmap.findSymbol",
+        "title": "Find Symbol (ELF ∩ Map)",
+        "category": "EmbeddedMap"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "embeddedmap.scanWorkspace"
+        },
+        {
+          "command": "embeddedmap.memoryReport"
+        },
+        {
+          "command": "embeddedmap.ciDiagnostics"
+        },
+        {
+          "command": "embeddedmap.findSymbol"
+        }
+      ]
+    }
+  },
+  "main": "./out/extension.js",
+  "activationEvents": [],
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.4.0"
   }
 }
