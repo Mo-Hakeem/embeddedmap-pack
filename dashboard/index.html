@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EmbeddedMap Suite Dashboard</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #1e1e1e; color: #d4d4d4;
+  }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .sub { color: #888; margin-bottom: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+  .card {
+    background: #252526; border: 1px solid #3c3c3c; border-radius: 6px; padding: 14px;
+  }
+  .card h2 { font-size: 14px; margin: 0 0 6px; color: #9cdcfe; }
+  .files { font-family: Consolas, monospace; font-size: 11px; color: #ce9178; margin-bottom: 8px; }
+  .desc { font-size: 12px; color: #aaa; margin-bottom: 10px; }
+  a { color: #569cd6; text-decoration: none; font-size: 12px; }
+  a:hover { text-decoration: underline; }
+  .samples { margin-top: 24px; }
+  .samples h2 { font-size: 15px; color: #dcdcaa; }
+  table { border-collapse: collapse; width: 100%; margin-top: 8px; }
+  th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid #2d2d2d; font-size: 12px; }
+  th { color: #888; font-size: 11px; }
+  td.mono { font-family: Consolas, monospace; }
+</style>
+</head>
+<body>
+<h1>EmbeddedMap Suite Dashboard</h1>
+<div class="sub">Firmware &amp; bus analysis tools — open the matching artifact and the right viewer activates automatically.</div>
+
+<div class="grid">
+  <div class="card">
+    <h2>HexMap</h2>
+    <div class="files">.hex .ihex .h68 .mot .srec .s19 .s28 .s37 .titxt .bin</div>
+    <div class="desc">Address-accurate hex viewer, gap detection, data inspector, baseline binary diff, copy/context-menu export.</div>
+    <a href="https://marketplace.visualstudio.com/items?itemName=MohamedHakeem.hexmap-viewer">MohamedHakeem.hexmap-viewer</a>
+  </div>
+  <div class="card">
+    <h2>LinkMap</h2>
+    <div class="files">.ld .lds .ldscript .sct .icf</div>
+    <div class="desc">Linker script analyzer: MEMORY/SECTIONS model, scaled memory map, overlap diagnostics, read-only analyzer.</div>
+    <a href="https://marketplace.visualstudio.com/items?itemName=MohamedHakeem.linkmap-ld">MohamedHakeem.linkmap-ld</a>
+  </div>
+  <div class="card">
+    <h2>MemMap</h2>
+    <div class="files">.map</div>
+    <div class="desc">Linker map analyzer (GNU LD, TI ARM Clang, IAR, Keil, MSVC), top consumers, fill waste, baseline diff.</div>
+    <a href="https://marketplace.visualstudio.com/items?itemName=MohamedHakeem.ldmap-syntax">MohamedHakeem.ldmap-syntax</a>
+  </div>
+  <div class="card">
+    <h2>ElfMap</h2>
+    <div class="files">.elf .axf .out .o .so .a</div>
+    <div class="desc">ELF32/ELF64 &amp; archive inspector, ARM attributes, Flash/RAM totals, symbol baseline diff.</div>
+    <a href="https://marketplace.visualstudio.com/items?itemName=MohamedHakeem.elfmap-viewer">MohamedHakeem.elfmap-viewer</a>
+  </div>
+  <div class="card">
+    <h2>LinMap</h2>
+    <div class="files">.ldf</div>
+    <div class="desc">LIN Description File analyzer: frames, bit matrix, payload codec, schedule timeline, C header export.</div>
+    <a href="https://marketplace.visualstudio.com/items?itemName=MohamedHakeem.ldf-syntax-analyzer">MohamedHakeem.ldf-syntax-analyzer</a>
+  </div>
+  <div class="card">
+    <h2>CanMap</h2>
+    <div class="files">.dbc</div>
+    <div class="desc">CAN DBC analyzer: message bit-layout, value tables, diagnostics banner, C header/CSV export.</div>
+    <a href="https://marketplace.visualstudio.com/items?itemName=MohamedHakeem.canmap-dbc">MohamedHakeem.canmap-dbc</a>
+  </div>
+  <div class="card">
+    <h2>StackMap</h2>
+    <div class="files">.su</div>
+    <div class="desc">GCC -fstack-usage analyzer with folder scan, flat table, baseline diff, and budget warnings.</div>
+    <a href="https://marketplace.visualstudio.com/items?itemName=MohamedHakeem.stackmap-su">MohamedHakeem.stackmap-su</a>
+  </div>
+  <div class="card">
+    <h2>SvdMap</h2>
+    <div class="files">.svd</div>
+    <div class="desc">CMSIS-SVD browser: peripherals, clusters, register arrays, bit-ruler codec, C header export.</div>
+    <a href="https://marketplace.visualstudio.com/items?itemName=MohamedHakeem.svdmap-svd">MohamedHakeem.svdmap-svd</a>
+  </div>
+</div>
+
+<div class="samples">
+  <h2>Sample Artifacts → Tool</h2>
+  <table>
+    <tr><th>Artifact</th><th>Opens with</th></tr>
+    <tr><td class="mono">firmware_app.hex / firmware_raw.bin</td><td>HexMap</td></tr>
+    <tr><td class="mono">firmware_app.elf / libdrivers.a</td><td>ElfMap</td></tr>
+    <tr><td class="mono">firmware_gnu.map / firmware_ti.map / firmware_iar.map / firmware_keil.map / firmware_msvc.map</td><td>MemMap</td></tr>
+    <tr><td class="mono">firmware.ld / firmware.sct / firmware.icf</td><td>LinkMap</td></tr>
+    <tr><td class="mono">body.lin.ldf</td><td>LinMap</td></tr>
+    <tr><td class="mono">vehicle.dbc</td><td>CanMap</td></tr>
+    <tr><td class="mono">stack_usage.su</td><td>StackMap</td></tr>
+    <tr><td class="mono">HeavyMCU.svd</td><td>SvdMap</td></tr>
+  </table>
+</div>
+</body>
+</html>
