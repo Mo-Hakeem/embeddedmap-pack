@@ -8,6 +8,9 @@ Remove-Item -Recurse -Force $stage -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force "$stage\extension" | Out-Null
 Copy-Item "$root\extension.vsixmanifest" "$stage\"
 Copy-Item "$root\package.json","$root\README.md","$root\LICENSE","$root\icon.png" "$stage\extension\"
+foreach ($d in 'media','dashboard') {
+  if (Test-Path "$root\$d") { Copy-Item "$root\$d" "$stage\extension\$d" -Recurse }
+}
 $contentTypes = @'
 <?xml version="1.0" encoding="utf-8"?>
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
@@ -15,6 +18,8 @@ $contentTypes = @'
   <Default Extension=".json" ContentType="application/json" />
   <Default Extension=".md" ContentType="text/markdown" />
   <Default Extension=".png" ContentType="image/png" />
+  <Default Extension=".svg" ContentType="image/svg+xml" />
+  <Default Extension=".html" ContentType="text/html" />
   <Override PartName="/extension/LICENSE" ContentType="text/plain" />
 </Types>
 '@

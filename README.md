@@ -41,7 +41,7 @@ One-click Extension Pack bundling the complete **`*Map`** suite for embedded fir
     "*.sct": "ldscript.ldView",
     "*.icf": "ldscript.ldView",
     "*.ldf": "ldf.ldfView",
-    "*.dbc": "dbc.dbcView",
+    "*.dbc": "canmap.dbcView",
     "*.svd": "svd.svdView",
     "*.su": "stackmap.suView"
   },
