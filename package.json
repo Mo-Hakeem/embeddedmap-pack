@@ -2,7 +2,7 @@
   "name": "embeddedmap-pack",
   "displayName": "EmbeddedMap Pack — Firmware & Bus Suite",
   "description": "One-click Extension Pack bundling HexMap, LinkMap, MemMap, ElfMap, LinMap, CanMap, StackMap, and SvdMap.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "publisher": "MohamedHakeem",
   "license": "MIT",
   "icon": "icon.png",
