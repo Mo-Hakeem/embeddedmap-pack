@@ -1,3 +1,4 @@
 vsix_stage/
 *.vsix
 *.zip
+node_modules/
