@@ -5,6 +5,11 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Validate manifest parity
+        run: node scripts/check_manifest.js
       - name: Build VSIX
         shell: pwsh
         run: ./make_vsix.ps1

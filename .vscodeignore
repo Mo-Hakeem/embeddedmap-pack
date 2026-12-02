@@ -1,0 +1,9 @@
+.vscodeignore
+make_vsix.ps1
+make_icon.ps1
+.github
+extension.vsixmanifest
+*.vsix
+vsix_stage
+node_modules
+scripts

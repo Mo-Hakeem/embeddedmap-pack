@@ -7,7 +7,12 @@
   "license": "MIT",
   "icon": "icon.png",
   "repository": { "type": "git", "url": "https://github.com/Mo-Hakeem/embeddedmap-pack.git" },
-  "keywords": ["embedded", "firmware", "hex", "elf", "linker", "map", "ldf", "dbc", "svd", "stack"],
+  "homepage": "https://github.com/Mo-Hakeem/embeddedmap-pack#readme",
+  "bugs": "https://github.com/Mo-Hakeem/embeddedmap-pack/issues",
+  "qna": "https://github.com/Mo-Hakeem/embeddedmap-pack/discussions",
+  "galleryBanner": { "color": "#1f1f1f" },
+  "scripts": { "package": "powershell -ExecutionPolicy Bypass -File make_vsix.ps1" },
+  "keywords": ["embedded", "firmware", "hex", "elf", "linker", "map", "ldf", "dbc", "svd", "stack", "can", "lin", "automotive", "cortex-m", "cmsis"],
   "engines": { "vscode": "^1.85.0" },
   "categories": ["Extension Packs"],
   "extensionPack": [

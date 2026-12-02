@@ -19,7 +19,9 @@ $contentTypes = @'
 </Types>
 '@
 [System.IO.File]::WriteAllText((Join-Path $stage '[Content_Types].xml'), $contentTypes, (New-Object System.Text.UTF8Encoding $false))
-$vsix = Join-Path $root 'embeddedmap-pack-0.2.0.vsix'
+$pkg = Get-Content "$root\package.json" -Raw | ConvertFrom-Json
+$vsix = Join-Path $root ("{0}-{1}.vsix" -f $pkg.name, $pkg.version)
+Get-ChildItem -Path $root -Filter *.vsix -File | Remove-Item -Force -ErrorAction SilentlyContinue
 Remove-Item -Force $vsix -ErrorAction SilentlyContinue
 $zip = [System.IO.Compression.ZipFile]::Open($vsix, [System.IO.Compression.ZipArchiveMode]::Create)
 try {
