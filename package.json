@@ -24,5 +24,40 @@
     "MohamedHakeem.canmap-dbc",
     "MohamedHakeem.stackmap-su",
     "MohamedHakeem.svdmap-svd"
-  ]
+  ],
+  "contributes": {
+    "walkthroughs": [
+      {
+        "id": "EmbeddedMap.GettingStarted",
+        "title": "Getting Started with EmbeddedMap",
+        "description": "Install the pack once, then open firmware artifacts with the right EmbeddedMap viewer.",
+        "steps": [
+          {
+            "id": "install",
+            "title": "Install the pack",
+            "description": "Installing EmbeddedMap Pack pulls in all eight viewers: HexMap, LinkMap, MemMap, ElfMap, LinMap, CanMap, StackMap, and SvdMap.",
+            "media": { "image": "media/walkthrough.svg", "altText": "EmbeddedMap Pack installs eight firmware viewers" }
+          },
+          {
+            "id": "hex",
+            "title": "Open firmware images",
+            "description": "Open .hex, .srec, .mot, .titxt, or .bin files to get HexMap's byte-level view with compare, find, and export.",
+            "media": { "image": "media/walkthrough.svg", "altText": "HexMap firmware image viewer" }
+          },
+          {
+            "id": "elf-map",
+            "title": "Analyze ELF and linker maps",
+            "description": "Open .elf/.axf/.o/.a files for ElfMap and .map/.ld/.sct/.icf files for MemMap and LinkMap to inspect sections, symbols, and memory regions.",
+            "media": { "image": "media/walkthrough.svg", "altText": "ElfMap and MemMap memory analysis" }
+          },
+          {
+            "id": "bus-svd-stack",
+            "title": "Decode buses, peripherals, and stack",
+            "description": "Open .dbc/.ldf for CanMap/LinMap, .svd for SvdMap, and .su/.map for StackMap to decode automotive frames, CMSIS peripherals, and stack usage.",
+            "media": { "image": "media/walkthrough.svg", "altText": "CanMap, LinMap, SvdMap, and StackMap" }
+          }
+        ]
+      }
+    ]
+  }
 }
