@@ -19,6 +19,40 @@ One-click Extension Pack bundling the complete **`*Map`** suite for embedded fir
 
 ---
 
+## Compatibility Matrix
+
+| Tool | Inputs | Live reload | Baseline diff | Diagnostics | Export |
+|---|---|---|---|---|---|
+| HexMap | `.hex` `.srec` `.mot` `.titxt` `.bin` | yes | yes (Compare tab) | parse warnings | CSV/JSON/.bin |
+| LinkMap | `.ld` `.lds` `.ldscript` `.sct` `.icf` | yes | — | `DiagnosticCollection` | — |
+| MemMap | `.map` (GNU/TI/IAR/Keil/MSVC) | yes | yes (added/removed) | unsupported-format banner | CSV/JSON |
+| ElfMap | `.elf` `.axf` `.o` `.a` | yes | yes | parse-error page | tab-aware CSV |
+| LinMap | `.ldf` | yes (debounced) | — | `DiagnosticCollection` | C header/CSV |
+| CanMap | `.dbc` | yes | — | hover + outline | C header/CSV |
+| StackMap | `.su` (file or folder scan) | yes | yes | budget warnings | CSV |
+| SvdMap | `.svd` (clusters, `derivedFrom`, `<dim>`, enums) | yes | — | — | — |
+
+## Recommended Settings
+
+```json
+{
+  "workbench.editorAssociations": {
+    "*.ld": "ldscript.ldView",
+    "*.sct": "ldscript.ldView",
+    "*.icf": "ldscript.ldView",
+    "*.ldf": "ldf.ldfView",
+    "*.dbc": "dbc.dbcView",
+    "*.svd": "svd.svdView",
+    "*.su": "stackmap.suView"
+  },
+  "files.watcherExclude": {
+    "**/*.su": false
+  }
+}
+```
+
+---
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
